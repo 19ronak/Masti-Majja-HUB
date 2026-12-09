@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: 'Noto Sans Devanagari Local';
+  src: url('/fonts/NotoSansDevanagari.ttf') format('truetype');
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'Noto Sans Devanagari Local', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', 'Noto Sans Devanagari Local', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --vl-bg: #F4F4F5;
+    --vl-surface: #FFFFFF;
+    --vl-elevated: #E4E4E7;
+    --vl-border: #E4E4E7;
+    --vl-ink: #111315;
+    --vl-ink-muted: #52525B;
+    --vl-accent: #C27814;
+    --vl-accent-ink: #A3620D;
+    --vl-sage: #2E7D5B;
+    --vl-ochre: #C27814;
+    --vl-crimson: #B83A3A;
+  }
+
+  .dark {
+    --vl-bg: #0D0E11;
+    --vl-surface: #14161A;
+    --vl-elevated: #1D2026;
+    --vl-border: #272B33;
+    --vl-ink: #F3F4F6;
+    --vl-ink-muted: #9CA3AF;
+    --vl-accent: #E5A032;
+    --vl-accent-ink: #EEB24D;
+    --vl-sage: #4EAD82;
+    --vl-ochre: #E5A032;
+    --vl-crimson: #E05D5D;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--vl-bg);
+    color: var(--vl-ink);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Respect reduced motion preference and explicit app toggle */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+
+/* Voice Studio visual system: intentionally scoped so other workspaces stay unchanged. */
+.voice-studio-shell {
+  --voice-ink: #18211f;
+  --voice-muted: #66716d;
+  --voice-accent: #b86b2d;
+}
+.voice-studio-hero {
+  background: radial-gradient(circle at 92% 8%, rgba(184,107,45,.16), transparent 30%), linear-gradient(135deg, rgba(255,255,255,.98), rgba(244,247,243,.92));
+}
+.voice-panel {
+  position: relative;
+  overflow: hidden;
+}
+.voice-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--voice-accent), transparent 72%);
+  opacity: .7;
+}
+.voice-transcript-area {
+  min-height: 13rem;
+  font-family: var(--font-sans);
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .voice-panel { transition: transform 180ms ease, box-shadow 180ms ease; }
+  .voice-panel:hover { transform: translateY(-1px); }
+}
+.dark .voice-studio-hero {
+  background: radial-gradient(circle at 92% 8%, rgba(229,160,50,.14), transparent 30%), linear-gradient(135deg, #171b1b, #14161a);
+}
