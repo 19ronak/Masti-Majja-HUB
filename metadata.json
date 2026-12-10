@@ -1,6 +1,0 @@
-{
-  "name": "Masti मज्जा HUB",
-  "description": "Browser-based on-device computer-vision studio featuring Gesture Lab, Face Tracking, and Air Canvas powered by MediaPipe Tasks Vision.",
-  "requestFramePermissions": ["microphone", "camera"],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
